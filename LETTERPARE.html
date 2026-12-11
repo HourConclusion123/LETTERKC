@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Farewell Letter</title>
+<meta name="claude:search" content="A short goodbye letter to a professor, shown as an ancient Chinese scroll. The visitor clicks a button and the paper unrolls between two wooden rollers, revealing the letter and a red seal stamp. Dark wood background, aged paper, ink-brown text.">
+<style>
+
+  html, body {
+    margin: 0;
+    background: #2e2118;
+    color: #2b2118;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  body {
+    min-height: 100vh;
+    padding: 40px 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  :root {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+
+  .scroll {
+    width: 100%;
+    max-width: 640px;
+  }
+
+
+  .roller {
+    height: 26px;
+    border-radius: 13px;
+    background: linear-gradient(#7a5233, #4a2f1a 60%, #2f1d10);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    margin: 0 -14px;              /* sticks out a little on both sides */
+    position: relative;
+    z-index: 2;
+  }
+
+
+  .paper {
+    background: #e6d3a3;
+    border-left: 2px solid #c9b07a;
+    border-right: 2px solid #c9b07a;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 2.5s ease;
+  }
+  .paper.open {
+    max-height: 2400px;
+  }
+
+
+  .letter {
+    padding: 40px 36px 32px;
+    line-height: 1.9;
+    font-size: 1.1rem;
+  }
+  .letter h1 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin: 0 0 4px;
+    font-weight: normal;
+    letter-spacing: 0.05em;
+  }
+  .subtitle {
+    text-align: center;
+    margin: 0 0 28px;
+    color: #6b5536;
+    font-size: 0.95rem;
+  }
+  .letter p {
+    margin: 0 0 18px;
+  }
+  .signature {
+    text-align: right;
+    margin-top: 32px;
+  }
+
+
+  .seal {
+    width: 56px;
+    height: 56px;
+    margin: 12px 0 0 auto;        /* pushes it to the right */
+    background: #a8281f;
+    color: #f4e3c0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    border-radius: 4px;
+    transform: rotate(-4deg);
+  }
+
+
+  button {
+    margin-top: 28px;
+    padding: 12px 28px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    color: #f4e3c0;
+    background: #a8281f;
+    border: 2px solid #7d1d16;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover { background: #8f2119; }
+  button:focus-visible { outline: 3px solid #f4e3c0; outline-offset: 3px; }
+  button.hidden { display: none; }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .paper { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="scroll">
+    <div class="roller"></div>
+
+    <div class="paper" id="paper">
+      <div class="letter">
+
+
+
+        <h1>Malupit na letter para kay mam KC</h1>
+        <p class="subtitle">Para 11/10 na professor</p>
+
+        <p>Dear Mam KC,</p>
+
+        <p>
+          Unang una salamat po sa inyo mam marami me natutunan at apaka bait mo po
+          sana pagpalain ang inyong teaching career ^_^
+
+        </p>
+
+        <p>
+          di ako masyado magaling sa mga ganto eh kaya pag pasensyahan mo na po mam
+          anyways di ko po pwede include real name ko dito kasi mam naka upload to sa github baka ma ano track real name ko
+          anyway papasa ko naman po to with my name sa papel with QR code para rekta po kayo dito anyways
+          salamat po ulit mam goodluck po sa inyong teaching career sana pag graduate ko isa kana sa mga head ^_^
+          (btw chinese inspired letter dapat po sana gagawin ko ren chinese un laman tapos tratranslate mo nalang pero hassle non kaya tagalog nalang HAHA)
+        </p>
+
+        <p>Godbless</p>
+
+        <p class="signature">[Si pare]<br>[BSCS-1B]</p>
+
+        <div class="seal">謝</div>
+
+      </div>
+    </div>
+
+    <div class="roller"></div>
+  </div>
+
+  <button id="openBtn">Unroll the scroll</button>
+
+  <script>
+
+    var button = document.getElementById("openBtn");
+    var paper = document.getElementById("paper");
+
+    button.addEventListener("click", function () {
+      paper.classList.add("open");
+      button.classList.add("hidden");
+    });
+  </script>
+
+</body>
+</html>
